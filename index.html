@@ -1,32 +1,126 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
-<title>Multi Windows Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Multi Windows Dashboard V2</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#2b3a52;--muted:#9eacc1;--accent:#64d6b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4ff;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{padding:18px 16px 12px;background:#101a2a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px}.wrap{padding:14px;max-width:1400px;margin:auto}.toolbar,.addbox,.window{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:650;background:#26364e;color:#fff}.btn.primary{background:var(--accent);color:#06251d}.btn.stop{background:#743d4a}.btn.small{padding:7px 9px;font-size:12px}.status{color:var(--muted);margin-left:auto;font-size:12px}.addbox{margin-bottom:14px}.addrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}input{min-width:0;flex:1;background:#0c1524;border:1px solid var(--line);border-radius:9px;padding:11px;color:white}input[type=number]{max-width:100px;flex:0 0 90px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}.window{padding:0;overflow:hidden;min-width:0}.whead{display:flex;align-items:center;gap:8px;padding:10px 11px;border-bottom:1px solid var(--line)}.wtitle{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.counter{font-size:11px;color:var(--muted)}.wcontrols{display:flex;gap:6px;padding:8px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.framewrap{height:260px;background:#080e18;display:grid;place-items:center}.framewrap iframe{width:100%;height:100%;border:0;background:white}.blocked{padding:18px;text-align:center;color:var(--muted);line-height:1.5}.urlbar{font-size:11px;color:var(--muted);padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--line)}.empty{color:var(--muted);text-align:center;padding:35px 15px;border:1px dashed var(--line);border-radius:14px}.note{margin:14px 2px;color:var(--muted);font-size:12px;line-height:1.5}.hidden{display:none!important}
-</style></head>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--panel2:#0f1929;--line:#2b3a52;--muted:#aab7ca;--accent:#64d6b0;--danger:#b85b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4ff;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:17px 15px 13px;background:#101a2a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.45}
+.wrap{padding:12px;max-width:1500px;margin:auto}.toolbar,.panel,.window{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.toolbar{padding:11px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:11px}
+.btn,select,input{font:inherit}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:700;background:#293a55;color:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#06251d}.btn.stop{background:#743d4a}.btn.small{padding:7px 9px;font-size:12px}
+select,input{background:#0c1524;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:0}
+input{flex:1;width:100%}.toolbar select{width:auto}.status{color:var(--muted);font-size:12px;margin-left:auto}
+.panel{padding:12px;margin-bottom:12px}.panel b{display:block;margin-bottom:8px}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}.addrow select{min-width:135px}
+.settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.settings label{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+.grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.window{overflow:hidden;min-width:0}.whead{padding:9px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line)}
+.wtitle{font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.counter{font-size:11px;color:var(--muted)}
+.wcontrols{display:flex;gap:5px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line)}
+.framewrap{height:230px;background:#070d17;display:grid;place-items:center}
+.framewrap iframe{width:100%;height:100%;border:0;background:white}.placeholder{padding:14px;text-align:center;color:var(--muted);line-height:1.5}
+.urlbar{padding:7px 9px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--line)}
+.note{margin:12px 2px;color:var(--muted);font-size:12px;line-height:1.55}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.hidden{display:none!important}.tag{font-size:10px;background:#26364e;padding:3px 6px;border-radius:20px;color:#c7d6eb}
+@media(min-width:760px){.wrap{padding:18px}.grid[data-cols="1"]{grid-template-columns:1fr}.framewrap{height:300px}}
+</style>
+</head>
 <body>
-<header><h1>▦ Multi Windows Dashboard</h1><div class="sub">Banyak panel · rotasi link mandiri · Android</div></header>
+<header><h1>▦ Multi Windows Dashboard V2</h1><div class="sub">Grid fleksibel · rotasi 5 detik · buka melalui Chrome / Opera</div></header>
 <main class="wrap">
-<section class="toolbar"><button class="btn primary" id="start">▶ MULAI SEMUA</button><button class="btn stop" id="stop">■ STOP SEMUA</button><button class="btn" id="addWindow">＋ TAMBAH JENDELA</button><span class="status" id="status">Berhenti · interval 5 detik</span></section>
-<section class="addbox"><b>Tambah link ke jendela</b><div class="addrow"><input id="urlInput" placeholder="https://contoh.com" inputmode="url"><select id="target" class="btn" aria-label="Pilih jendela"><option value="new">Jendela baru</option></select><button class="btn primary" id="addLink">Tambah Link</button></div><div class="sub" style="margin-top:8px">Masukkan URL lengkap, misalnya https://example.com. Setiap jendela memiliki daftar link dan rotasi sendiri.</div></section>
-<div id="grid" class="grid"></div>
-<p class="note">Catatan: beberapa situs menolak ditampilkan di panel tertanam (iframe). Gunakan tombol “Buka di browser” untuk membuka link di Chrome/Opera yang terpasang. Halaman web tidak dapat memaksa Chrome dan Opera asli berjalan sebagai mini-window di dalam dashboard atau menjamin banyak tab terbuka otomatis; Android dan browser mengatur perilaku tersebut.</p>
+  <section class="toolbar">
+    <button class="btn primary" id="start">▶ MULAI SEMUA</button>
+    <button class="btn stop" id="stop">■ STOP SEMUA</button>
+    <button class="btn" id="addWindow">＋ TAMBAH JENDELA</button>
+    <span class="status" id="status">Berhenti · interval 5 detik</span>
+  </section>
+
+  <section class="panel">
+    <b>Tambah link ke jendela</b>
+    <div class="addrow">
+      <input id="urlInput" placeholder="https://contoh.com" inputmode="url">
+      <select id="target" aria-label="Pilih jendela"><option value="new">Jendela baru</option></select>
+      <button class="btn primary" id="addLink">Tambah Link</button>
+    </div>
+    <div class="settings">
+      <label for="layout">Tampilan panel:</label>
+      <select id="layout">
+        <option value="1">1 kolom</option><option value="2" selected>2 kolom</option><option value="3">3 kolom</option>
+      </select>
+      <label for="browser">Browser eksternal:</label>
+      <select id="browser">
+        <option value="default">Browser default</option>
+        <option value="chrome">Google Chrome</option>
+        <option value="opera">Opera</option>
+        <option value="operamini">Opera Mini</option>
+      </select>
+    </div>
+    <div class="sub" style="margin-top:8px">Setiap jendela punya daftar link dan indeks rotasi sendiri. Grid hanya mengatur ukuran panel di layar.</div>
+  </section>
+
+  <div id="grid" class="grid" data-cols="2"></div>
+  <p class="note"><b>Catatan Android:</b> tombol Buka Chrome / Opera mencoba membuka aplikasi yang dipilih. Jika aplikasinya tidak terpasang atau Android menolak intent, tautan dibuka lewat browser default. Rotasi otomatis mengganti alamat aktif di panel; browser eksternal tidak boleh dipaksa membuka tab baru setiap 5 detik oleh halaman web karena pembatasan popup Android/browser. Situs seperti Google dan YouTube juga dapat menolak iframe; gunakan tombol browser eksternal untuk situs tersebut.</p>
 </main>
 <script>
-const INTERVAL=5000;let windows=[],running=false,timer=null,nextId=1;
+const INTERVAL=5000, STORAGE='multiWindowsV2';
+let windows=[],running=false,timer=null,nextId=1;
 const $=id=>document.getElementById(id);
-function validUrl(s){try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
-function makeWindow(links=[]){const w={id:nextId++,links,index:0,el:null};windows.push(w);render();return w}
+function validUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({windows:windows.map(w=>({id:w.id,links:w.links,index:w.index})),nextId,layout:$('layout').value,browser:$('browser').value}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE)||'null');if(d&&Array.isArray(d.windows)){windows=d.windows.map(w=>({id:Number(w.id)||nextId++,links:Array.isArray(w.links)?w.links:[],index:Math.max(0,Number(w.index)||0),el:null}));nextId=Math.max(Number(d.nextId)||1,...windows.map(w=>w.id+1));if(['1','2','3'].includes(d.layout))$('layout').value=d.layout;if(d.browser)$('browser').value=d.browser;}}catch(e){}}
+function makeWindow(){const w={id:nextId++,links:[],index:0,el:null};windows.push(w);render();save();return w}
 function activeUrl(w){return w.links[w.index]||''}
-function render(){const grid=$('grid'),target=$('target');grid.innerHTML='';target.innerHTML='<option value="new">Jendela baru</option>';windows.forEach(w=>{let opt=document.createElement('option');opt.value=w.id;opt.textContent='Jendela '+w.id;target.append(opt);let card=document.createElement('article');card.className='window';card.innerHTML=`<div class="whead"><span class="wtitle">Jendela ${w.id}</span><span class="counter" data-counter></span></div><div class="wcontrols"><button class="btn small" data-prev>◀</button><button class="btn small" data-next>▶ Berikutnya</button><button class="btn small" data-open>Buka di browser ↗</button><button class="btn small" data-add>＋ Link</button><button class="btn small stop" data-delete>Hapus</button></div><div class="framewrap"><div class="blocked" data-placeholder>Belum ada link.<br>Tambahkan URL untuk memulai.</div><iframe loading="lazy" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" class="hidden"></iframe></div><div class="urlbar" data-url>Belum ada URL</div>`;w.el=card;grid.append(card);const q=s=>card.querySelector(s);q('[data-prev]').onclick=()=>step(w,-1);q('[data-next]').onclick=()=>step(w,1);q('[data-open]').onclick=()=>openExternal(w);q('[data-delete]').onclick=()=>{windows=windows.filter(x=>x!==w);render()};q('[data-add]').onclick=()=>{const s=prompt('Masukkan URL untuk Jendela '+w.id);if(s)addTo(w,s)};show(w);});if(!windows.length)grid.innerHTML='<div class="empty">Belum ada jendela. Tekan “Tambah Jendela” atau tambahkan link pertama.</div>';}
-function show(w){if(!w.el)return;const q=s=>w.el.querySelector(s),url=activeUrl(w);q('[data-counter]').textContent=w.links.length?`${w.index+1}/${w.links.length}`:'0 link';q('[data-url]').textContent=url||'Belum ada URL';if(url){q('iframe').src=url;q('iframe').classList.remove('hidden');q('[data-placeholder]').classList.add('hidden')}else{q('iframe').src='about:blank';q('iframe').classList.add('hidden');q('[data-placeholder]').classList.remove('hidden');q('[data-placeholder]').innerHTML='Belum ada link.<br>Tekan + Link untuk menambahkan URL.'}}
-function addTo(w,s){let u=validUrl(s.trim());if(!u){alert('URL tidak valid. Gunakan alamat https:// atau http://');return}w.links.push(u);if(w.links.length===1)w.index=0;show(w)}
-function step(w,d){if(!w.links.length)return;w.index=(w.index+d+w.links.length)%w.links.length;show(w)}
-function openExternal(w){const u=activeUrl(w);if(!u){alert('Tambahkan link terlebih dahulu.');return}window.open(u,'_blank','noopener')}
-function start(){if(running)return;running=true;timer=setInterval(()=>windows.forEach(w=>step(w,1)),INTERVAL);$('status').textContent='Berjalan · setiap 5 detik';}
+function render(){
+ const grid=$('grid'),target=$('target');grid.innerHTML='';target.innerHTML='<option value="new">Jendela baru</option>';
+ grid.dataset.cols=$('layout').value;
+ windows.forEach(w=>{
+  const opt=document.createElement('option');opt.value=w.id;opt.textContent='Jendela '+w.id;target.append(opt);
+  const card=document.createElement('article');card.className='window';
+  card.innerHTML=`<div class="whead"><span class="wtitle">Jendela ${w.id}</span><span class="tag">Android</span><span class="counter" data-counter>0 link</span></div>
+  <div class="wcontrols"><button class="btn small" data-prev>◀</button><button class="btn small" data-next>▶ Berikutnya</button><button class="btn small" data-open>↗ Buka browser</button><button class="btn small" data-add>＋ Link</button><button class="btn small stop" data-delete>Hapus</button></div>
+  <div class="framewrap"><div class="placeholder" data-placeholder>Belum ada link.<br>Tambahkan URL untuk memulai.</div><iframe loading="lazy" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" class="hidden"></iframe></div>
+  <div class="urlbar" data-url>Belum ada URL</div>`;
+  w.el=card;grid.append(card);const q=s=>card.querySelector(s);
+  q('[data-prev]').onclick=()=>step(w,-1);q('[data-next]').onclick=()=>step(w,1);
+  q('[data-open]').onclick=()=>openExternal(w);q('[data-delete]').onclick=()=>{windows=windows.filter(x=>x!==w);render();save()};
+  q('[data-add]').onclick=()=>{const s=prompt('Masukkan URL untuk Jendela '+w.id);if(s)addTo(w,s)};
+  show(w);
+ });
+ if(!windows.length)grid.innerHTML='<div class="empty">Belum ada jendela. Tekan Tambah Jendela.</div>';
+ save();
+}
+function show(w){
+ if(!w.el)return;const q=s=>w.el.querySelector(s),url=activeUrl(w);
+ q('[data-counter]').textContent=w.links.length?`${w.index+1}/${w.links.length}`:'0 link';
+ q('[data-url]').textContent=url||'Belum ada URL';
+ if(url){q('iframe').src=url;q('iframe').classList.remove('hidden');q('[data-placeholder]').classList.add('hidden')}
+ else{q('iframe').src='about:blank';q('iframe').classList.add('hidden');q('[data-placeholder]').classList.remove('hidden')}
+}
+function addTo(w,s){const u=validUrl(s.trim());if(!u){alert('URL tidak valid. Gunakan https:// atau http://');return}w.links.push(u);if(w.links.length===1)w.index=0;show(w);save()}
+function step(w,d){if(!w.links.length)return;w.index=(w.index+d+w.links.length)%w.links.length;show(w);save()}
+function openExternal(w){
+ const u=activeUrl(w);if(!u){alert('Tambahkan link terlebih dahulu.');return}
+ const choice=$('browser').value;
+ if(choice==='default'){window.open(u,'_blank','noopener');return}
+ const packages={chrome:'com.android.chrome',opera:'com.opera.browser',operamini:'com.opera.mini.native'};
+ const pkg=packages[choice];
+ const intent='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme='+u.split(':')[0]+';package='+pkg+';S.browser_fallback_url='+encodeURIComponent(u)+';end';
+ window.location.href=intent;
+}
+function start(){if(running)return;running=true;timer=setInterval(()=>windows.forEach(w=>step(w,1)),INTERVAL);$('status').textContent='Berjalan · setiap 5 detik'}
 function stop(){running=false;if(timer)clearInterval(timer);timer=null;$('status').textContent='Berhenti · interval 5 detik'}
-$('start').onclick=start;$('stop').onclick=stop;$('addWindow').onclick=()=>makeWindow();$('addLink').onclick=()=>{let s=$('urlInput').value,u=validUrl(s.trim());if(!u){alert('Masukkan URL lengkap yang valid.');return}let id=$('target').value,w=id==='new'?makeWindow():windows.find(x=>x.id===Number(id));addTo(w,u);$('urlInput').value=''};
-makeWindow();
-</script></body></html>
+$('start').onclick=start;$('stop').onclick=stop;$('addWindow').onclick=makeWindow;
+$('addLink').onclick=()=>{const s=$('urlInput').value,id=$('target').value;let w=id==='new'?makeWindow():windows.find(x=>x.id===Number(id));if(!w)w=makeWindow();addTo(w,s);$('urlInput').value=''};
+$('layout').onchange=()=>{render();save()};$('browser').onchange=save;
+load();if(!windows.length)makeWindow();else render();
+</script>
+</body></html>
