@@ -4,96 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>YouTube Multi View Auto Play</title>
+<title>Multi Tab Video Browser</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#2b3a52;--muted:#aab7ca;--accent:#65d9b4;--danger:#a94d60}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#2b3a52;--muted:#aab7ca;--accent:#65d9b4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4ff;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:16px;background:#101a2a;border-bottom:1px solid var(--line)}h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);line-height:1.5}
-main{max-width:1400px;margin:auto;padding:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}
+header{padding:16px;background:#101a2a;border-bottom:1px solid var(--line)}h1{font-size:20px;margin:0 0 5px}.sub,.hint{color:var(--muted);font-size:12px;line-height:1.55}
+main{max-width:1500px;margin:auto;padding:12px}.panel,.tab{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.panel{padding:12px;margin-bottom:12px}.formrow,.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
 input,select{background:#0c1524;border:1px solid var(--line);border-radius:9px;padding:11px;color:#fff;font:inherit;min-width:0}
-button{border:0;border-radius:10px;padding:10px 12px;background:#293a55;color:white;font:700 13px system-ui;cursor:pointer}
-button.primary{background:var(--accent);color:#06251d}button.danger{background:#743d4a}
-button:disabled{opacity:.45;cursor:not-allowed}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{font-size:12px;color:var(--muted);margin-left:auto}
+input{flex:1;min-width:190px}button{border:0;border-radius:10px;padding:10px 12px;background:#293a55;color:white;font:700 13px system-ui;cursor:pointer}
+button.primary{background:var(--accent);color:#06251d}button.danger{background:#743d4a}.status{margin-left:auto;color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:1fr;gap:10px}.grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tilehead{padding:8px 10px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}.name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.playerbox{aspect-ratio:16/9;background:#050a12;position:relative}.playerbox>div{width:100%;height:100%}.tilefoot{padding:8px;display:flex;gap:6px;flex-wrap:wrap}.tilefoot button{padding:7px 9px;font-size:11px}.hint{color:var(--muted);font-size:12px;line-height:1.55}.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
-@media(min-width:760px){main{padding:18px}.grid[data-cols="1"]{grid-template-columns:1fr}}
+.tab{min-width:0;overflow:hidden}.tabhead{padding:8px 10px;display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--line)}
+.tabtitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.framebox{aspect-ratio:16/9;background:#050a12}.framebox iframe{width:100%;height:100%;border:0;background:#050a12}
+.tabfoot{padding:8px;display:flex;gap:6px;flex-wrap:wrap}.tabfoot button{font-size:11px;padding:8px 9px}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+@media(min-width:760px){main{padding:18px}}
 </style>
 </head>
 <body>
-<header><h1>▶ YouTube Multi View Auto Play</h1><div class="sub">Beberapa video YouTube dalam satu layar · Android · grid fleksibel</div></header>
+<header><h1>▦ Multi Tab Video Browser</h1><div class="sub">Banyak tab video dalam satu layar · Android · audio sesuai izin browser</div></header>
 <main>
 <section class="panel">
- <b>Tambah video YouTube</b>
- <div class="row" style="margin-top:8px">
-  <input id="yturl" placeholder="Tempel link YouTube di sini" inputmode="url">
-  <button class="primary" id="add">＋ Tambah Video</button>
+ <b>Tambah tab / video</b>
+ <div class="formrow">
+  <input id="url" inputmode="url" placeholder="Tempel URL YouTube atau website (https://...)">
+  <button class="primary" id="add">＋ Tambah Tab</button>
  </div>
  <div class="tools">
-  <label class="hint" for="layout">Grid</label>
-  <select id="layout"><option value="1">1 kolom</option><option value="2" selected>2 kolom</option><option value="3">3 kolom</option></select>
-  <button class="primary" id="play">▶ PLAY SEMUA + SUARA</button>
-  <button id="pause">Ⅱ PAUSE SEMUA</button>
-  <button id="mute">🔇 MUTE SEMUA</button>
-  <button id="unmute">🔊 AKTIFKAN SUARA</button>
-  <span class="status" id="status">Siap · belum ada video</span>
+  <label class="hint" for="cols">Tampilan</label>
+  <select id="cols"><option value="1">1 kolom</option><option value="2" selected>2 kolom</option><option value="3">3 kolom</option></select>
+  <button class="primary" id="playall">▶ COBA PLAY SEMUA</button>
+  <button id="pauseall">Ⅱ PAUSE VIDEO YOUTUBE</button>
+  <button id="reloadall">⟳ Muat Ulang Semua</button>
+  <span class="status" id="status">Siap · 0 tab</span>
  </div>
 </section>
-<div id="grid" class="grid" data-cols="2"><div class="empty">Tambahkan link YouTube untuk membuat panel video.</div></div>
-<p class="hint">Penting: tekan <b>PLAY SEMUA + SUARA</b> secara langsung setelah menambahkan video. Android/Chrome dapat memblokir autoplay bersuara atau pemutaran beberapa video sekaligus; ini adalah batasan browser, bukan kerusakan dashboard. Jika suara tidak mulai, tekan Play pada masing-masing video. Gunakan video yang boleh ditonton dan disematkan; pemilik video dapat menonaktifkan pemutaran tertanam. Pemutaran banyak video sekaligus dapat menghabiskan baterai dan data seluler.</p>
+<div id="grid" class="grid" data-cols="2"><div class="empty">Tambahkan link untuk membuat tab. Untuk hasil terbaik, gunakan link video YouTube.</div></div>
+<p class="hint"><b>Catatan penting:</b> Dashboard website tidak dapat menjalankan Chrome/Opera asli di dalam tab. Halaman dibuka melalui iframe; sebagian situs menolak ditampilkan di dalam iframe. YouTube autoplay dengan suara sering diblokir oleh Chrome Android. Tombol Play Semua hanya mencoba mengirim perintah setelah Anda menyentuh tombol; jika browser menolak, tekan Play pada masing-masing video. Beberapa video bersuara bersamaan tidak dapat dijamin. Gunakan konten yang Anda berhak tonton.</p>
 </main>
 <script>
-let players=[],seq=0,apiReady=false,queued=false;
+let tabs=[],nextId=0;
 const $=id=>document.getElementById(id);
-function videoId(raw){
- try{
-  const u=new URL(raw.trim());
-  if(u.hostname==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;
-  if(u.hostname.endsWith('youtube.com')||u.hostname.endsWith('youtube-nocookie.com')){
-   if(u.pathname==='/watch')return u.searchParams.get('v');
-   const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/);if(m)return m[1];
-  }
- }catch(e){}
- return null;
+function parseUrl(raw){
+ let u;try{u=new URL(raw.trim())}catch(e){return null}
+ if(!['http:','https:'].includes(u.protocol))return null;
+ let id=null;
+ if(u.hostname==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||null;
+ else if(u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtube-nocookie.com'){
+  if(u.pathname==='/watch')id=u.searchParams.get('v');
+  else {const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/);if(m)id=m[1]}
+ }
+ return {url:u.href,id};
 }
-function setStatus(t){$('status').textContent=t}
+function embedUrl(tab,autoplay=false){
+ if(tab.ytid)return `https://www.youtube.com/embed/${encodeURIComponent(tab.ytid)}?autoplay=${autoplay?1:0}&mute=0&playsinline=1&controls=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+ return tab.url;
+}
+function setStatus(s){$('status').textContent=s}
 function render(){
- const g=$('grid');g.dataset.cols=$('layout').value;g.innerHTML='';
- if(!players.length){g.innerHTML='<div class="empty">Tambahkan link YouTube untuk membuat panel video.</div>';return}
- players.forEach(p=>{
-  const tile=document.createElement('article');tile.className='tile';
-  tile.innerHTML=`<div class="tilehead"><span class="name">Video ${p.n}</span><span class="hint">${p.id}</span></div><div class="playerbox"><div id="player-${p.n}"></div></div><div class="tilefoot"><button data-play>▶ Play</button><button data-pause>Ⅱ Pause</button><button data-mute>Mute</button><button data-remove class="danger">Hapus</button></div>`;
-  g.append(tile);
-  tile.querySelector('[data-play]').onclick=()=>{if(p.player){p.player.unMute();p.player.setVolume(100);p.player.playVideo()}};
-  tile.querySelector('[data-pause]').onclick=()=>p.player&&p.player.pauseVideo();
-  tile.querySelector('[data-mute]').onclick=()=>p.player&&p.player.mute();
-  tile.querySelector('[data-remove]').onclick=()=>{if(p.player)p.player.destroy();players=players.filter(x=>x!==p);render();setStatus(`${players.length} video`);};
+ const g=$('grid');g.dataset.cols=$('cols').value;g.innerHTML='';
+ if(!tabs.length){g.innerHTML='<div class="empty">Belum ada tab. Tempel URL di atas lalu tekan Tambah Tab.</div>';setStatus('Siap · 0 tab');return}
+ tabs.forEach(t=>{
+  const el=document.createElement('article');el.className='tab';
+  const label=t.ytid?'YouTube · '+t.ytid:new URL(t.url).hostname;
+  el.innerHTML=`<div class="tabhead"><span class="tabtitle">TAB ${t.id} · ${label}</span><button data-open>↗ Buka</button></div><div class="framebox"><iframe id="frame-${t.id}" title="Tab ${t.id}" src="${embedUrl(t,false)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="tabfoot"><button data-play>▶ Play</button><button data-pause>Ⅱ Pause</button><button data-reload>⟳ Reload</button><button data-close class="danger">Tutup</button></div>`;
+  g.appendChild(el);
+  el.querySelector('[data-open]').onclick=()=>window.open(t.url,'_blank','noopener');
+  el.querySelector('[data-play]').onclick=()=>playTab(t,true);
+  el.querySelector('[data-pause]').onclick=()=>pauseTab(t);
+  el.querySelector('[data-reload]').onclick=()=>reloadTab(t,true);
+  el.querySelector('[data-close]').onclick=()=>{tabs=tabs.filter(x=>x!==t);render()};
  });
- if(apiReady)players.forEach(createPlayer);
+ setStatus('Siap · '+tabs.length+' tab');
 }
-function createPlayer(p){
- if(p.player||!document.getElementById('player-'+p.n))return;
- p.player=new YT.Player('player-'+p.n,{videoId:p.id,width:'100%',height:'100%',playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1},events:{
-  onReady:()=>{p.ready=true;if(queued){}},
-  onError:e=>{p.error=true;setStatus('Video '+p.n+' tidak dapat diputar (kode '+e.data+')')}
- }});
+function addTab(){
+ const parsed=parseUrl($('url').value);if(!parsed){alert('Masukkan URL lengkap yang diawali https:// atau http://');return}
+ const t={id:++nextId,url:parsed.url,ytid:parsed.id};tabs.push(t);$('url').value='';render();
 }
-function addVideo(){
- const id=videoId($('yturl').value);
- if(!id){alert('Link YouTube tidak dikenali. Tempel link video biasa, misalnya youtube.com/watch?v=...');return}
- if(players.some(p=>p.id===id)){alert('Video itu sudah ada di dashboard.');return}
- const p={n:++seq,id,player:null,ready:false};players.push(p);$('yturl').value='';render();setStatus(`${players.length} video ditambahkan`);
+function postYT(t,func,args=[]){
+ const f=document.getElementById('frame-'+t.id);if(!f||!t.ytid)return false;
+ f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}), 'https://www.youtube.com');return true;
 }
-$('add').onclick=addVideo;
-$('yturl').addEventListener('keydown',e=>{if(e.key==='Enter')addVideo()});
-$('layout').onchange=render;
-$('play').onclick=()=>{if(!players.length){alert('Tambahkan video terlebih dahulu.');return}let count=0;players.forEach(p=>{if(p.player){p.player.unMute();p.player.setVolume(100);p.player.playVideo();count++}});setStatus('Perintah Play + suara dikirim ke '+count+' player')};
-$('pause').onclick=()=>players.forEach(p=>p.player&&p.player.pauseVideo());
-$('mute').onclick=()=>players.forEach(p=>p.player&&p.player.mute());
-$('unmute').onclick=()=>players.forEach(p=>{if(p.player){p.player.unMute();p.player.setVolume(100)}});
-window.onYouTubeIframeAPIReady=()=>{apiReady=true;players.forEach(createPlayer);setStatus('YouTube Player siap')};
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+function playTab(t,gesture=false){
+ if(t.ytid){postYT(t,'unMute');postYT(t,'setVolume',[100]);postYT(t,'playVideo');}
+ else {const f=document.getElementById('frame-'+t.id);if(f){const src=embedUrl(t,true);f.src=src;}}
+}
+function pauseTab(t){if(t.ytid)postYT(t,'pauseVideo');else setStatus('Pause otomatis hanya tersedia untuk player YouTube yang mendukung kontrol tertanam.')}
+function reloadTab(t,autoplay=false){const f=document.getElementById('frame-'+t.id);if(f)f.src=embedUrl(t,autoplay)}
+$('add').onclick=addTab;$('url').addEventListener('keydown',e=>{if(e.key==='Enter')addTab()});
+$('cols').onchange=render;
+$('playall').onclick=()=>{tabs.forEach(t=>playTab(t,true));setStatus('Perintah Play dikirim ke '+tabs.length+' tab. Browser mungkin memblokir autoplay bersuara.')};
+$('pauseall').onclick=()=>{tabs.forEach(pauseTab);setStatus('Perintah Pause dikirim ke video YouTube.')};
+$('reloadall').onclick=()=>{tabs.forEach(t=>reloadTab(t,false));setStatus('Semua tab dimuat ulang.')};
 </script>
 </body></html>
